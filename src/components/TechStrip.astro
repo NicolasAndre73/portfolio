@@ -1,0 +1,56 @@
+---
+import meta from '../assets/tech/_meta.json';
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+
+const svgs = import.meta.glob<string>('../assets/tech/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+
+const items = meta.map((tech) => ({
+  name: tech.title,
+  svg: (svgs[`../assets/tech/${tech.slug}.svg`] ?? '')
+    .replace(/<title>.*?<\/title>/, '')
+    .replace('<svg ', '<svg aria-hidden="true" fill="currentColor" class="h-8 w-8 sm:h-10 sm:w-10" '),
+}));
+---
+
+<div class="overflow-hidden border-y border-paper/10 bg-wine-deep py-7" role="img" aria-label={`${label}: ${items.map((i) => i.name).join(', ')}`}>
+  <div class="tech-marquee flex w-max" aria-hidden="true">
+    {
+      [1, 2].map(() => (
+        <ul class="flex shrink-0 items-center">
+          {items.map((item) => (
+            <li class="flex items-center gap-4 px-8">
+              <span class="text-note" set:html={item.svg} />
+              <span class="text-3xl font-extrabold tracking-tight whitespace-nowrap text-paper sm:text-4xl">{item.name}</span>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  @keyframes tech-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .tech-marquee {
+    animation: tech-marquee 60s linear infinite;
+  }
+  .tech-marquee:hover {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tech-marquee { animation: none; }
+  }
+</style>

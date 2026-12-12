@@ -1,85 +1,160 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --color-blood: #d51717;
-  --color-blood-deep: #760101;
-  --color-ember: #f96e6e;
-  --color-bone: #d6c6b1;
-  --color-ink: #0c0404;
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+
+  --color-ink: #2b1d1e;
+  --color-wine: #87393e;
+  --color-wine-deep: #6e2d32;
+  --color-slate: #5c4f50;
+  --color-paper: #fffdf8;
+  --color-sand: #f5efe3;
+  --color-mist: #ebe3d3;
+  --color-line: #e3d5c3;
+  --color-spec: #9b3b41;
+  --color-note: #f5d88a;
 }
 
 html {
   scroll-behavior: smooth;
-  background: #000;
-  color-scheme: dark;
+  background: var(--color-sand);
+  color: var(--color-ink);
 }
 
 body {
   font-family: var(--font-sans);
+  font-optical-sizing: auto;
 }
 
 ::selection {
-  background: var(--color-blood);
-  color: #fff;
+  background: var(--color-note);
+  color: var(--color-ink);
 }
 
-/* Title with the red bar under it, from the Antagonista store. */
-.section-title {
-  position: relative;
-  padding-bottom: 1.25rem;
+:focus-visible {
+  outline: 3px solid var(--color-spec);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
-.section-title::after {
+
+/* A sticky note: the one loud element of the page. */
+.note {
+  font-family: var(--font-hand);
+  background: var(--color-note);
+  color: var(--color-ink);
+  line-height: 1.1;
+  box-shadow: 0 1px 0 rgb(43 29 30 / 0.08), 0 10px 18px -10px rgb(43 29 30 / 0.35);
+}
+
+/* Spec line from a note to the part of the screen it talks about. */
+.spec-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--color-spec);
+  box-shadow: 0 0 0 4px rgb(155 59 65 / 0.25);
+}
+
+/* Screens get a thin frame, like a browser or a phone. */
+.frame {
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  box-shadow: 0 30px 60px -40px rgb(43 29 30 / 0.45);
+}
+
+/* One orchestrated moment: notes stick onto the hero screen on load. */
+@keyframes stick {
+  from { opacity: 0; transform: translateY(-14px) rotate(var(--tilt, 0deg)) scale(1.08); }
+  to { opacity: 1; transform: rotate(var(--tilt, 0deg)); }
+}
+.stick {
+  transform: rotate(var(--tilt, 0deg));
+  animation: stick 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Hero title: words come in one by one, out of a blur (after React Bits' Blur Text). */
+@keyframes word-in {
+  from { opacity: 0; filter: blur(10px); transform: translateY(0.35em); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+.word {
+  display: inline-block;
+  animation: word-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 60ms);
+}
+
+/* Hero background: a dot grid that lights up around the cursor (after Dot Grid). */
+.dot-grid {
+  --mx: 70%;
+  --my: 40%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(255 253 248 / 0.09) 1.2px, transparent 1.6px);
+  background-size: 26px 26px;
+}
+.dot-grid::after {
   content: "";
   position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 80px;
-  height: 5px;
-  border-radius: 5px;
-  background: rgb(236, 52, 52);
-  transform-origin: left;
-  transform: scaleX(0);
-  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s;
-}
-.reveal.is-visible .section-title::after {
-  transform: scaleX(1);
+  inset: 0;
+  background-image: radial-gradient(rgb(245 216 138 / 0.8) 1.4px, transparent 1.9px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(240px circle at var(--mx) var(--my), #000, transparent 70%);
+  -webkit-mask-image: radial-gradient(240px circle at var(--mx) var(--my), #000, transparent 70%);
 }
 
-/* Lift on hover, also from the store (cards rose 5–10px). */
-.lift {
-  transition: transform 0.5s, box-shadow 0.5s, border-color 0.5s;
+/* Cards: a soft light follows the cursor (after Spotlight Card). */
+.spotlight {
+  position: relative;
+  isolation: isolate;
 }
-.lift:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 18px 40px -20px rgba(213, 23, 23, 0.55);
-  border-color: rgba(213, 23, 23, 0.5);
-}
-
-/* Reveal on scroll. */
-.reveal {
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: opacity 0.3s;
+  background: radial-gradient(380px circle at var(--sx, 50%) var(--sy, 50%), rgb(135 57 62 / 0.1), transparent 65%);
 }
-.reveal.is-visible {
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Project cards rise into place once, when they scroll in (after Animated Content). */
+.rise {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--d, 0s);
+}
+.rise.is-in {
   opacity: 1;
   transform: none;
 }
 
-/* The logo breathes slowly, with a glow behind it. */
-@keyframes ember {
-  0%, 100% { filter: drop-shadow(0 0 18px rgba(213, 23, 23, 0.35)); transform: translateY(0); }
-  50% { filter: drop-shadow(0 0 42px rgba(213, 23, 23, 0.7)); transform: translateY(-8px); }
-}
-.logo-ember {
-  animation: ember 5s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .logo-ember { animation: none; }
-  .lift, .section-title::after { transition: none; }
-  .section-title::after { transform: scaleX(1); }
+  .stick, .word { animation: none; }
+  .dot-grid::after { display: none; }
+  .rise { opacity: 1; transform: none; transition: none; }
+}
+
+/* A short line crossing the top edge of a section, linking it to the one above. */
+.section-link {
+  position: relative;
+}
+.section-link::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -2.5rem;
+  width: 2px;
+  height: 5rem;
+  background: var(--color-wine);
+  transform: translateX(-50%);
 }
