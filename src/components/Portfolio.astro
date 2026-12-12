@@ -14,6 +14,7 @@ import aem from '../assets/projects/aem.webp';
 import aemMobile from '../assets/projects/aem-m.webp';
 import rd from '../assets/projects/rd.webp';
 import rdMobile from '../assets/projects/rd-m.webp';
+import boletimLogo from '../assets/projects/boletim-logo.png';
 
 interface Props {
   lang: Lang;
@@ -31,7 +32,7 @@ const projectShots = {
 
 const n8nLogo = n8nSvg
   .replace(/<title>.*?<\/title>/, '')
-  .replace('<svg ', '<svg aria-hidden="true" fill="currentColor" class="h-32 w-32" ');
+  .replace('<svg ', '<svg aria-hidden="true" fill="currentColor" class="h-5 w-5" ');
 
 const heroNotes = [
   { text: t.hero.notes[0], pos: '-left-3 top-6 sm:-left-8', tilt: '-4deg', delay: '0.35s' },
@@ -56,7 +57,7 @@ const linkOnDark = 'font-semibold text-note underline decoration-2 underline-off
 
   <main id="main">
     <!-- Hero, on navy -->
-    <section class="relative overflow-hidden bg-wine text-paper" data-dotgrid>
+    <section class="relative overflow-hidden bg-graphite text-paper" data-dotgrid>
       <div class="dot-grid" aria-hidden="true"></div>
       <header class="relative mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-6">
         <a href="#main" class="text-xl font-extrabold tracking-tight">{t.hero.name}</a>
@@ -64,33 +65,29 @@ const linkOnDark = 'font-semibold text-note underline decoration-2 underline-off
           <ul class="flex items-center gap-5 text-[15px] text-paper/75 sm:gap-8">
             <li class="hidden sm:block"><a class="hover:text-paper" href="#trabalho">{t.nav.work}</a></li>
             <li class="hidden sm:block"><a class="hover:text-paper" href="#experiencia">{t.nav.experience}</a></li>
-            <li class="hidden sm:block"><a class="hover:text-paper" href="#contato">{t.nav.contact}</a></li>
+            <li><a class="hover:text-paper" href="#contato">{t.nav.contact}</a></li>
             <li>
               <a class="rounded-full border border-paper/25 px-3 py-1.5 hover:border-paper hover:text-paper" href={t.switchLang.href} hreflang={t.switchLang.hreflang}>
-                {t.switchLang.label}
+                <span class="sm:hidden">{t.switchLang.hreflang.slice(0, 2).toUpperCase()}</span><span class="hidden sm:inline">{t.switchLang.label}</span>
               </a>
             </li>
           </ul>
         </nav>
       </header>
 
-      <div class="relative mx-auto grid max-w-6xl items-center gap-16 px-6 pt-12 pb-20 md:pb-40 lg:grid-cols-[1fr_1.2fr] lg:pt-20 lg:pb-48">
+      <div class="relative mx-auto grid max-w-6xl items-center gap-16 px-6 pt-12 pb-24 lg:grid-cols-[1fr_1.2fr] lg:pt-20 lg:pb-32">
         <div>
           <span class="block h-1 w-16 rounded-full bg-note" aria-hidden="true"></span>
           <p class="mt-6 text-paper/70">{t.hero.role}</p>
-          <h1 class="mt-3 text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-balance sm:text-6xl lg:text-[3.5rem]">
-            {t.hero.title.split(' ').map((word, i) => (
-              <>
-                <span class="word" style={`--i:${i}`}>{word}</span>{' '}
-              </>
-            ))}
+          <h1 class="title-in mt-3 text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.03em] text-balance sm:text-6xl lg:text-[3.5rem]">
+            {t.hero.title}
           </h1>
           <p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-paper/75">{t.hero.text}</p>
           <div class="mt-9 flex flex-wrap gap-4">
             <a href="#trabalho" class="rounded-md bg-note px-7 py-3.5 font-bold text-ink transition-colors hover:bg-paper">
               {t.hero.ctaWork}
             </a>
-            <a href={`mailto:${links.email}`} class="rounded-md border-2 border-paper/30 px-7 py-3 font-bold transition-colors hover:border-note hover:text-note">
+            <a href={`mailto:${links.email}`} class="rounded-md border-2 border-paper/55 px-7 py-3 font-bold transition-colors hover:border-note hover:text-note">
               {t.hero.ctaMail}
             </a>
           </div>
@@ -116,39 +113,25 @@ const linkOnDark = 'font-semibold text-note underline decoration-2 underline-off
       </div>
     </section>
 
-    <!-- What I do: cards overlapping the hero's edge -->
-    <section class="relative z-10 mx-auto mt-12 max-w-6xl px-6 md:-mt-28">
-      <ul class="grid gap-6 md:grid-cols-3">
-        {
-          t.services.map(([title, text]) => (
-            <li class="spotlight rounded-xl bg-paper p-8 shadow-[0_24px_50px_-24px_rgb(43_29_30/0.4)] ring-1 ring-line">
-              <h2 class="text-2xl font-extrabold tracking-tight">{title}</h2>
-              <span class="mt-3 block h-1 w-10 rounded-full bg-note" aria-hidden="true" />
-              <p class="mt-4 leading-relaxed text-slate">{text}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
 
-    <div class="mt-20"><TechStrip label={t.techLabel} /></div>
+    <TechStrip label={t.techLabel} />
 
     <!-- Antrax -->
     <section id="trabalho" class="scroll-mt-4 py-24">
       <div class="mx-auto max-w-6xl px-6">
         <div class="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
-          <div>
+          <div class="rise">
             <h2 class="text-5xl font-extrabold tracking-[-0.03em] sm:text-6xl">{t.antrax.heading}</h2>
             <p class="mt-3 text-slate">{t.antrax.role}, {t.antrax.period}</p>
             <p class="mt-6 max-w-[36rem] text-xl leading-relaxed">{t.antrax.lead}</p>
           </div>
-          <div>
-            <dl class="flex flex-wrap gap-x-10 gap-y-6">
+          <div class="rise" style="--d:0.12s">
+            <dl class="grid grid-cols-3 gap-x-6 sm:flex sm:flex-wrap sm:gap-x-10 sm:gap-y-6">
               {
                 t.antrax.stats.map(([value, label]) => (
-                  <div class="flex flex-col-reverse">
+                  <div class="flex flex-col-reverse justify-end">
                     <dt class="text-slate">{label}</dt>
-                    <dd class="text-4xl font-extrabold tracking-tight tabular-nums" data-count={value}>{value}</dd>
+                    <dd class="text-3xl font-extrabold sm:text-4xl tracking-tight tabular-nums" data-count={value}>{value}</dd>
                   </div>
                 ))
               }
@@ -157,7 +140,7 @@ const linkOnDark = 'font-semibold text-note underline decoration-2 underline-off
           </div>
         </div>
 
-        <figure class="relative mt-16">
+        <figure class="rise relative mt-16">
           <Image
             src={call}
             alt={t.hero.imageAlt}
@@ -180,7 +163,7 @@ const linkOnDark = 'font-semibold text-note underline decoration-2 underline-off
           </figcaption>
         </figure>
 
-        <div class="mt-16 grid gap-12 md:grid-cols-3">
+        <div class="rise mt-16 grid gap-12 md:grid-cols-3">
           {
             t.antrax.columns.map((col) => (
               <div>
@@ -195,7 +178,7 @@ const linkOnDark = 'font-semibold text-note underline decoration-2 underline-off
           }
         </div>
 
-        <div class="mt-16 grid gap-8 md:grid-cols-3">
+        <div class="rise mt-16 grid gap-8 md:grid-cols-3">
           {
             t.antrax.gallery.map(([key, caption]) => (
               <figure>
@@ -214,17 +197,17 @@ const linkOnDark = 'font-semibold text-note underline decoration-2 underline-off
     </section>
 
     <!-- Other work, on navy, as a grid -->
-    <section class="section-link bg-wine py-24 text-paper">
+    <section class="section-link bg-graphite py-24 text-paper">
       <div class="mx-auto max-w-6xl px-6">
-        <h2 class="text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">{t.projects.heading}</h2>
+        <h2 class="rise text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">{t.projects.heading}</h2>
 
         <div class="mt-14 grid gap-8 md:grid-cols-2">
           {
             t.projects.items.map((p, i) => {
               const shot = projectShots[p.key];
               return (
-                <article class="spotlight rise flex flex-col overflow-hidden rounded-xl bg-paper text-ink" style={`--d:${(i % 2) * 0.12}s`}>
-                  <div class="relative bg-mist px-6 pt-6 pb-8">
+                <article class="rise flex flex-col overflow-hidden rounded-xl bg-paper text-ink" style={`--d:${(i % 2) * 0.12}s`}>
+                  <div class="relative bg-mist px-5 pt-5 pb-6">
                     <Image src={shot.desktop} alt={p.desktopAlt} widths={[560, 1120]} sizes="(min-width: 768px) 520px, 100vw" class="frame rounded-md" />
                     <Image
                       src={shot.mobile}
@@ -234,21 +217,21 @@ const linkOnDark = 'font-semibold text-note underline decoration-2 underline-off
                       class="absolute right-4 bottom-3 w-20 rounded-[1rem] border-[3px] border-ink sm:w-24"
                     />
                   </div>
-                  <div class="flex flex-1 flex-col p-7">
+                  <div class="flex flex-1 flex-col p-6">
                     <h3 class="text-2xl font-bold tracking-tight">{p.name}</h3>
                     <p class="mt-1 text-slate">
                       {p.role}
                       {p.period && `, ${p.period}`}
                     </p>
-                    <p class="mt-4 leading-relaxed">{p.summary}</p>
+                    <p class="mt-3 leading-relaxed">{p.summary}</p>
                     {p.items.length > 0 && (
-                      <ul class="mt-4 space-y-2.5 leading-relaxed text-slate">
+                      <ul class="mt-3 space-y-2 leading-relaxed text-slate">
                         {p.items.map((item) => (
                           <li class="border-l-2 border-note pl-4">{item}</li>
                         ))}
                       </ul>
                     )}
-                    <a class={`${link} mt-auto self-start pt-6`} href={shot.href} target="_blank" rel="noopener">
+                    <a class={`${link} mt-auto self-start pt-5`} href={shot.href} target="_blank" rel="noopener">
                       {p.linkLabel}
                     </a>
                   </div>
@@ -257,13 +240,24 @@ const linkOnDark = 'font-semibold text-note underline decoration-2 underline-off
             })
           }
 
-          <article class="spotlight rise flex flex-col overflow-hidden rounded-xl bg-paper text-ink" style="--d:0.12s">
-            <div class="flex aspect-[16/9] items-center justify-center bg-wine-deep text-[#ffb3c6]" set:html={n8nLogo} />
-            <div class="flex flex-1 flex-col p-7">
+          <article class="rise flex flex-col overflow-hidden rounded-xl bg-paper text-ink" style="--d:0.12s">
+            <div class="relative flex aspect-[16/10] items-center justify-center bg-graphite-deep">
+              <Image src={boletimLogo} alt={t.projects.bot.name} width={160} height={160} class="h-32 w-32 sm:h-40 sm:w-40" />
+              <span class="absolute right-4 bottom-4 flex items-center gap-2 rounded-full bg-paper/15 px-3 py-1.5 text-sm font-semibold text-paper ring-1 ring-paper/25">
+                <span class="text-[#ff91ac]" set:html={n8nLogo} />
+                n8n
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
               <h3 class="text-2xl font-bold tracking-tight">{t.projects.bot.name}</h3>
               <p class="mt-1 text-slate">{t.projects.bot.role}</p>
-              <p class="mt-4 leading-relaxed">{t.projects.bot.summary}</p>
-              <a class={`${link} mt-auto self-start pt-6`} href={links.boletim} target="_blank" rel="noopener">{t.projects.bot.linkLabel}</a>
+              <p class="mt-3 leading-relaxed">{t.projects.bot.summary}</p>
+              <ul class="mt-3 space-y-2 leading-relaxed text-slate">
+                {t.projects.bot.items.map((item) => (
+                  <li class="border-l-2 border-note pl-4">{item}</li>
+                ))}
+              </ul>
+              <a class={`${link} mt-auto self-start pt-5`} href={links.boletim} target="_blank" rel="noopener">{t.projects.bot.linkLabel}</a>
             </div>
           </article>
         </div>
@@ -274,8 +268,8 @@ const linkOnDark = 'font-semibold text-note underline decoration-2 underline-off
     <section id="experiencia" class="section-link scroll-mt-4">
       <div class="mx-auto grid max-w-6xl gap-16 px-6 py-24 lg:grid-cols-[1.4fr_1fr]">
         <div>
-          <h2 class="text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">{t.experience.heading}</h2>
-          <ol class="mt-12 border-l-2 border-line">
+          <h2 class="rise text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">{t.experience.heading}</h2>
+          <ol class="rise mt-12 border-l-2 border-line">
             {
               t.experience.jobs.map((job) => (
                 <li class="relative pb-10 pl-8 last:pb-0">
@@ -291,7 +285,7 @@ const linkOnDark = 'font-semibold text-note underline decoration-2 underline-off
           </ol>
         </div>
 
-        <div class="space-y-14">
+        <div class="rise space-y-14">
           <div>
             <h2 class="text-2xl font-bold">{t.experience.skillsHeading}</h2>
             <dl class="mt-6 space-y-5">
@@ -323,8 +317,9 @@ const linkOnDark = 'font-semibold text-note underline decoration-2 underline-off
     </section>
 
     <!-- Contact -->
-    <section id="contato" class="section-link scroll-mt-4 bg-wine text-paper">
+    <section id="contato" class="section-link scroll-mt-4 bg-graphite text-paper">
       <div class="mx-auto max-w-6xl px-6 py-24">
+        <div class="rise">
         <h2 class="text-5xl font-extrabold tracking-[-0.03em] sm:text-6xl">{t.contact.heading}</h2>
         <p class="mt-6 max-w-[38rem] text-lg leading-relaxed text-paper/75">{t.contact.text}</p>
         <div class="mt-10 flex flex-wrap items-center gap-4">
@@ -335,11 +330,12 @@ const linkOnDark = 'font-semibold text-note underline decoration-2 underline-off
             type="button"
             data-copy={links.email}
             data-copied={t.contact.copied}
-            class="rounded-md border-2 border-paper/30 px-5 py-2.5 font-semibold text-paper/85 hover:border-note hover:text-note"
+            class="rounded-md border-2 border-paper/55 px-5 py-2.5 font-semibold text-paper/85 hover:border-note hover:text-note"
           >
             {t.contact.copy}
           </button>
           <span class="sr-only" aria-live="polite" data-copy-status></span>
+        </div>
         </div>
         <ul class="mt-12 flex flex-wrap gap-x-8 gap-y-3">
           <li><a class={linkOnDark} href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
@@ -371,14 +367,6 @@ const linkOnDark = 'font-semibold text-note underline decoration-2 underline-off
       });
     }
 
-    /* Spotlight cards: light where the cursor is. */
-    document.querySelectorAll<HTMLElement>('.spotlight').forEach((card) => {
-      card.addEventListener('pointermove', (event) => {
-        const box = card.getBoundingClientRect();
-        card.style.setProperty('--sx', `${event.clientX - box.left}px`);
-        card.style.setProperty('--sy', `${event.clientY - box.top}px`);
-      });
-    });
 
     /* Count up the Antrax numbers once they are on screen (after Count Up). */
     const countUp = (el: HTMLElement) => {
