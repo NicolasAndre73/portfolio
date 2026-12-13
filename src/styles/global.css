@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-hand: "Caveat", "Comic Sans MS", cursive;
 
   --color-ink: #2a2522;
@@ -124,7 +124,7 @@ body {
   html { scroll-behavior: auto; }
   .stick, .title-in { animation: none; }
   .dot-grid::after { display: none; }
-  .rise { opacity: 1; transform: none; transition: none; }
+  .rise { transform: none; transition: opacity 0.4s ease; transition-delay: 0s; }
 }
 
 /* Touch screens have no cursor to follow: the lit dots would sit behind the text. */
