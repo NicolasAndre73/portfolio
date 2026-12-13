@@ -92,6 +92,10 @@ const linkOnDark = 'font-semibold text-note underline decoration-2 underline-off
             <a href={`mailto:${links.email}`} class="rounded-md border-2 border-paper/55 px-7 py-3 font-bold transition-colors hover:border-note hover:text-note">
               {t.hero.ctaMail}
             </a>
+            <a href={t.contact.resumeHref} download class="inline-flex items-center gap-2 self-center px-1 py-3 font-bold text-paper/85 underline decoration-note decoration-2 underline-offset-[6px] transition-colors hover:text-note">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>
+              {t.contact.resume}
+            </a>
           </div>
         </div>
 
@@ -343,6 +347,7 @@ const linkOnDark = 'font-semibold text-note underline decoration-2 underline-off
         </div>
         </div>
         <ul class="mt-12 flex flex-wrap gap-x-8 gap-y-3">
+          <li><a class={linkOnDark} href={t.contact.resumeHref} download>{t.contact.resume}</a></li>
           <li><a class={linkOnDark} href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a class={linkOnDark} href={links.github} target="_blank" rel="noopener">GitHub</a></li>
           <li><a class={linkOnDark} href={links.gitlab} target="_blank" rel="noopener">GitLab</a></li>

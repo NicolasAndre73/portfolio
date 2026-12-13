@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { content, type Lang } from '../i18n';
+import { content, links, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -9,6 +9,19 @@ interface Props {
 const { lang } = Astro.props;
 const t = content[lang];
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Nícolas André',
+  url: new URL('/', Astro.site).href,
+  image: new URL('/og-card.png', Astro.site).href,
+  jobTitle: lang === 'pt' ? 'Desenvolvedor full stack' : 'Full stack developer',
+  worksFor: { '@type': 'Organization', name: 'GAFIT Soluções em Automação' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'IFNMG, Campus Salinas' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Salinas', addressRegion: 'MG', addressCountry: 'BR' },
+  knowsAbout: ['Laravel', 'PHP', 'React', 'Vue.js', 'React Native', 'TypeScript', 'PostgreSQL', 'Docker'],
+  sameAs: [links.linkedin, links.github, links.gitlab],
+};
 const alternates = [
   { hreflang: 'pt-BR', href: new URL('/', Astro.site) },
   { hreflang: 'en', href: new URL('/en/', Astro.site) },
@@ -31,6 +44,7 @@ const alternates = [
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL('/og-card.png', Astro.site)} />
     <meta name="theme-color" content="#2e2b29" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { content } from '../i18n';
+
+const pt = content.pt.notFound;
+const en = content.en.notFound;
+---
+
+<Layout lang="pt">
+  <main class="relative flex min-h-screen items-center overflow-hidden bg-graphite text-paper">
+    <div class="dot-grid" aria-hidden="true"></div>
+    <div class="relative mx-auto w-full max-w-6xl px-6 py-24">
+      <p class="note inline-block rounded-sm px-4 py-2 text-3xl" style="transform:rotate(-2deg)">404</p>
+      <h1 class="mt-8 text-5xl font-extrabold tracking-[-0.03em] sm:text-6xl">{pt.title}</h1>
+      <p class="mt-4 text-lg text-paper/75">{pt.text} <span lang="en">{en.text}</span></p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="/" class="rounded-md bg-note px-7 py-3.5 font-bold text-ink transition-colors hover:bg-paper">{pt.back}</a>
+        <a href="/en/" lang="en" class="rounded-md border-2 border-paper/55 px-7 py-3 font-bold transition-colors hover:border-note hover:text-note">{en.back}</a>
+      </div>
+    </div>
+  </main>
+</Layout>

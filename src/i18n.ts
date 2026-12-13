@@ -172,9 +172,12 @@ const pt = {
     heading: 'Vamos conversar?',
     text: 'Estou aberto a vagas de desenvolvimento e a projetos de sites, sistemas e apps. O jeito mais rápido de falar comigo é por e-mail.',
     copy: 'Copiar e-mail',
+    resume: 'Baixar currículo (PDF)',
+    resumeHref: '/curriculo-nicolas-andre.pdf',
     copied: 'E-mail copiado',
   },
   footer: 'Feito por mim, com Astro e Tailwind.',
+  notFound: { title: 'Página não encontrada', text: 'Esse endereço não existe por aqui.', back: 'Voltar para o início' },
 };
 
 const en: typeof pt = {
@@ -315,9 +318,12 @@ const en: typeof pt = {
     heading: "Let's talk?",
     text: "I'm open to development roles and to website, system and app projects. Email is the fastest way to reach me.",
     copy: 'Copy email',
+    resume: 'Download résumé (PDF)',
+    resumeHref: '/resume-nicolas-andre.pdf',
     copied: 'Email copied',
   },
   footer: 'Made by me, with Astro and Tailwind.',
+  notFound: { title: 'Page not found', text: "This address doesn't exist here.", back: 'Back to the start' },
 };
 
 export const content = { pt, en };
